@@ -1,212 +1,273 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Steven Nuñez Portfolio</title>
-
-    <link rel="stylesheet" href="style.css">
-
-    <link
-        rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
-    >
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Steven Nuñez | Backend developer</title>
+  <meta name="description" content="Portfolio of Steven Nuñez, backend developer working with Python, SQL, JavaScript and Linux.">
+  <meta property="og:title" content="Steven Nuñez, backend developer">
+  <meta property="og:description" content="Projects in Python, SQL, JavaScript and Linux.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://steven030.github.io/Portafolio/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23452029'/%3E%3Cpath d='M12 10l-6 6 6 6M20 10l6 6-6 6' fill='none' stroke='%23ffc46b' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..700&family=Gabarito:wght@500..700&family=JetBrains+Mono:wght@400..500&display=swap">
+  <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
-    <header>
-        <h1>Steven Nuñez Dev</h1>
+<header id="inicio">
+  <div class="wrap">
+    <nav aria-label="Main">
+      <a href="#inicio">Steven Nuñez</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#about">Experience</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="hero">
+      <div class="intro">
+        <h1>Hi, I'm Steven. I write code that keeps things running.</h1>
+        <p>I'm a backend developer working with Python, SQL and Linux. By day I look after data center infrastructure, and I like understanding how systems work under the surface.</p>
+        <div class="actions">
+          <a class="main-action" href="#projects">See my projects</a>
+          <a href="https://github.com/steven030">GitHub</a>
+          <a href="https://www.linkedin.com/in/steven-nu%C3%B1ez-217b43180/">LinkedIn</a>
+        </div>
+      </div>
 
-        <nav>
+      <div class="scene" id="scene">
+        <div class="glow"></div>
+        <button type="button" id="lamp" aria-pressed="true" aria-label="Desk lamp">
+          <svg viewBox="0 0 130 400" aria-hidden="true">
+            <path d="M40 386 V210 L62 70" fill="none" stroke="#e9a08f" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="40" cy="210" r="9" fill="#c9705f"/>
+            <rect x="8" y="382" width="64" height="18" rx="9" fill="#c9705f"/>
+            <ellipse class="bulb" cx="84" cy="94" rx="26" ry="13" transform="rotate(16 84 94)"/>
+            <path d="M54 52 Q78 20 106 66 L122 106 L44 84 Z" fill="#e9a08f" stroke="#e9a08f" stroke-width="6" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <div class="monitor">
+          <div role="tablist" aria-label="Code excerpts"><button type="button" role="tab" id="t0" aria-controls="c0" aria-selected="true">Python</button><button type="button" role="tab" id="t1" aria-controls="c1" aria-selected="false" tabindex=-1>PL/SQL</button><button type="button" role="tab" id="t2" aria-controls="c2" aria-selected="false" tabindex=-1>JavaScript</button></div>
+          <div role="tabpanel" id="c0" aria-labelledby="t0"><pre tabindex="0"><b class="k">def</b> <b class="f">encode_tile</b>(tile, pf):
+    h, w = tile.shape[:<b class="n">2</b>]
+    rgb = tile[:, :, :<b class="n">3</b>][:, :, ::<b class="n">-1</b>]
+
+    bg = <b class="f">get_bg</b>(rgb)
+    mask = np.<b class="f">any</b>(rgb != bg, axis=<b class="n">2</b>)
+    diff = np.<b class="f">count_nonzero</b>(mask)
+
+    out = <b class="f">bytearray</b>()
+
+    <b class="k">if</b> diff == <b class="n">0</b>:
+        out.<b class="f">append</b>(BACKGROUND)
+        out += <b class="f">pack_pixel</b>(bg, pf)
+        <b class="k">return</b> <b class="f">bytes</b>(out)</pre><p>From my VNC server</p></div><div role="tabpanel" id="c1" aria-labelledby="t1" hidden><pre tabindex="0"><b class="k">CREATE</b> <b class="k">OR</b> <b class="k">REPLACE</b> <b class="k">TRIGGER</b> trg_alquileres_validar
+<b class="k">BEFORE</b> <b class="k">INSERT</b> <b class="k">OR</b> <b class="k">UPDATE</b> <b class="k">ON</b> alquileres
+<b class="k">FOR</b> <b class="k">EACH</b> <b class="k">ROW</b>
+...
+  <b class="k">IF</b> :NEW.total IS NOT NULL
+     AND :NEW.total &lt; <b class="n">0</b> <b class="k">THEN</b>
+    <b class="f">RAISE_APPLICATION_ERROR</b>(<b class="n">-20002</b>,
+      <b class="s">'El total del alquiler no puede ser negativo.'</b>);
+  <b class="k">END</b> <b class="k">IF</b>;
+...
+<b class="k">END</b>;
+/</pre><p>From the Caribe Rent Car database</p></div><div role="tabpanel" id="c2" aria-labelledby="t2" hidden><pre tabindex="0"><b class="k">function</b> <b class="f">paintCount</b>(pop) {
+  <b class="k">const</b> c = $(<b class="s">'#count'</b>);
+  c.textContent = bag.<b class="f">reduce</b>((s, l) =&gt; s + l.qty, <b class="n">0</b>);
+  <b class="k">if</b> (pop) {
+    c.classList.<b class="f">remove</b>(<b class="s">'pop'</b>);
+    <b class="k">void</b> c.offsetWidth;
+    c.classList.<b class="f">add</b>(<b class="s">'pop'</b>)
+  }
+}</pre><p>From Scarlet Bag Store</p></div>
+        </div>
+        <svg class="desk" viewBox="0 0 532 98" aria-hidden="true">
+          <path d="M214 0 H306 L314 84 H206 Z" fill="#2b1219"/><rect x="170" y="80" width="180" height="16" rx="8" fill="#2b1219"/>
+          <g class="steam" fill="none" stroke="#f4c9bf" stroke-width="4" stroke-linecap="round"><path d="M58 30 q-7 -8 0 -15 t0 -14"/><path d="M76 30 q-7 -8 0 -15 t0 -14"/></g>
+          <path d="M96 52 h10 a12 12 0 0 1 0 24 h-12" fill="none" stroke="#ffc46b" stroke-width="7"/><path d="M38 40 H98 V80 a16 16 0 0 1 -16 16 H54 a16 16 0 0 1 -16 -16 Z" fill="#ffc46b"/>
+          <g class="cat"><path d="M374 96 C366 56 404 34 444 40 C490 44 508 72 502 96 Z" fill="#f7e3d7"/><path d="M500 92 C520 92 520 70 504 70" fill="none" stroke="#f7e3d7" stroke-width="12" stroke-linecap="round"/><path d="M440 40 C462 42 474 48 484 58 C472 66 452 62 440 40 Z" fill="#d98d6a"/>
+          <path d="M362 58 L366 34 L384 46 H398 L414 34 L420 58 Z" fill="#f7e3d7"/><path d="M398 46 L414 34 L420 58 L406 60 Z" fill="#d98d6a"/><ellipse cx="391" cy="70" rx="32" ry="26" fill="#f7e3d7"/>
+          <path d="M372 70 q6 6 12 0 M398 70 q6 6 12 0 M388 79 q3 3 6 0" fill="none" stroke="#452029" stroke-width="3" stroke-linecap="round"/></g>
+        </svg>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <section id="projects">
+    <div class="wrap">
+      <h2>Things I've built</h2>
+
+      <article class="project">
+        <div class="panel vnc">
+          <p class="finding">Move across the screen: only the tiles that change are sent</p>
+          <div id="screen" aria-hidden="true"></div>
+          <p id="sent">Sending 0 of 160 tiles</p>
+        </div>
+        <div>
+          <h3>VNC remote desktop server</h3>
+          <p>A server I wrote in Python to learn how remote control works underneath. It streams the screen, accepts mouse and keyboard input, and works with standard viewers such as TigerVNC. It splits the screen into 16×16 tiles and sends only the ones that changed.</p>
+          <div class="links"><a href="https://github.com/steven030/ServerVNCWB1">See the code</a></div>
+          <p class="tools">Python, sockets, RFB 3.8 protocol</p>
+        </div>
+      </article>
+      <article class="project">
+        <div class="panel flow">
+            <p class="finding">Messages reach every open browser without reloading the page</p>
+            <svg viewBox="-2 -2 464 254" role="img" aria-label="Diagram: two browsers connected by WebSocket to a Flask and Socket.IO server, which uses a MySQL database"><path d="M65 62 V125 H145 M395 62 V125 H315 M230 156 V188"/><g><rect x="0" y="0" width="130" height="62" rx="4"/><text x="65.0" y="27" text-anchor="middle">Browser</text><text class="sub" x="65.0" y="47" text-anchor="middle">WebSocket</text></g><g><rect x="330" y="0" width="130" height="62" rx="4"/><text x="395.0" y="27" text-anchor="middle">Browser</text><text class="sub" x="395.0" y="47" text-anchor="middle">WebSocket</text></g><g class="center"><rect x="145" y="94" width="170" height="62" rx="4"/><text x="230.0" y="121" text-anchor="middle">Flask</text><text class="sub" x="230.0" y="141" text-anchor="middle">Socket.IO server</text></g><g><rect x="145" y="188" width="170" height="62" rx="4"/><text x="230.0" y="215" text-anchor="middle">MySQL</text><text class="sub" x="230.0" y="235" text-anchor="middle">Users and messages</text></g></svg>
+          </div>
+        <div>
+          <h3>Web chat</h3>
+          <p>A real-time chat with user accounts, editable profiles and hashed passwords. Messages travel over WebSockets.</p>
+          <div class="links"><a href="https://github.com/steven030/Web_chat">See the code</a></div>
+          <p class="tools">Python, Flask, Socket.IO, MySQL</p>
+        </div>
+      </article>
+      <article class="project">
+        <div class="panel store">
+            <img class="desktop" src="img/store-desktop.webp" width="1280" height="680" loading="lazy" alt="Scarlet Bag Store home page on a computer">
+            <img class="phone" src="img/store-phone.webp" width="390" height="592" loading="lazy" alt="Handbag catalog on a phone">
+          </div>
+        <div>
+          <h3>Scarlet Bag Store</h3>
+          <p>An online handbag store with its own domain. Customers search the catalog, pick colors and send their order through WhatsApp. The owner manages products, stock and photos from a private admin panel.</p>
+          <div class="links"><a href="https://www.scarletbagstore.com/">Visit the store</a><a href="https://github.com/steven030/scarlet-bagstore">See the code</a></div>
+          <p class="tools">JavaScript, HTML, CSS, Supabase</p>
+        </div>
+      </article>
+      <article class="project">
+        <div class="panel db">
+            <p class="finding">Every rental connects eight other tables</p>
+            <svg viewBox="-2 -2 464 314" role="img" aria-label="Diagram: the alquileres table linked to clientes, reservas, vehiculos, empleados, pagos, devoluciones, multas and alquiler_seguro"><line x1="230" y1="155.0" x2="72" y2="23.0"/><line x1="230" y1="155.0" x2="230" y2="23.0"/><line x1="230" y1="155.0" x2="388" y2="23.0"/><line x1="230" y1="155.0" x2="72" y2="155.0"/><line x1="230" y1="155.0" x2="388" y2="155.0"/><line x1="230" y1="155.0" x2="72" y2="287.0"/><line x1="230" y1="155.0" x2="230" y2="287.0"/><line x1="230" y1="155.0" x2="388" y2="287.0"/><line x1="144" y1="23.0" x2="158" y2="23.0"/><line x1="302" y1="23.0" x2="316" y2="23.0"/><g><rect x="0" y="0" width="144" height="46" rx="8"/><text x="72" y="29.0" text-anchor="middle">clientes</text></g><g><rect x="158" y="0" width="144" height="46" rx="8"/><text x="230" y="29.0" text-anchor="middle">reservas</text></g><g><rect x="316" y="0" width="144" height="46" rx="8"/><text x="388" y="29.0" text-anchor="middle">vehiculos</text></g><g><rect x="0" y="132" width="144" height="46" rx="8"/><text x="72" y="161.0" text-anchor="middle">empleados</text></g><g class="center"><rect x="158" y="132" width="144" height="46" rx="8"/><text x="230" y="161.0" text-anchor="middle">alquileres</text></g><g><rect x="316" y="132" width="144" height="46" rx="8"/><text x="388" y="161.0" text-anchor="middle">pagos</text></g><g><rect x="0" y="264" width="144" height="46" rx="8"/><text x="72" y="293.0" text-anchor="middle">devoluciones</text></g><g><rect x="158" y="264" width="144" height="46" rx="8"/><text x="230" y="293.0" text-anchor="middle">multas</text></g><g><rect x="316" y="264" width="144" height="46" rx="8"/><text x="388" y="293.0" text-anchor="middle">alquiler_seguro</text></g></svg>
+          </div>
+        <div>
+          <h3>Caribe Rent Car database</h3>
+          <p>The Oracle database behind a rental business: 15 tables, 10 stored procedures, 3 triggers, 3 views and 3 scheduled jobs.</p>
+          <p>A university project by a team of six. I worked on the repository structure, the Docker setup, the stored procedures and the triggers.</p>
+          <div class="links"><a href="https://github.com/steven030/Rent-Car">See the code</a></div>
+          <p class="tools">Oracle, SQL, PL/SQL, Docker</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap split">
+      <h2>What I work with</h2>
+      <dl>
+        <div><dt>Languages</dt><dd>Python, JavaScript, SQL, PL/SQL, Bash, HTML, CSS</dd></div>
+        <div><dt>Backend</dt><dd>Flask, Socket.IO, WebSockets, network programming</dd></div>
+        <div><dt>Databases</dt><dd>MySQL, Oracle, Supabase, database administration</dd></div>
+        <div><dt>Systems</dt><dd>Linux, Docker, Git, infrastructure monitoring</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap split">
+      <h2>Experience and education</h2>
+      <div>
+        <h3>Experience</h3>
+        <ul class="timeline">
+          <li><span>March 2023 to present</span><div><strong>Engineer II, Data Center</strong>
             <ul>
-                <li><a href="#inicio">Inicio</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-        </nav>
-    </header>
+              <li>Monitor and support data center infrastructure</li>
+              <li>Manage incidents and perform technical troubleshooting</li>
+              <li>Track system performance and resolve issues</li>
+            </ul></div></li>
+        </ul>
+        <h3>Education</h3>
+        <ul class="timeline">
+          <li><span>2019 to present</span><div><strong>Bachelor's degree in Information Technology</strong><span>Universidad Autónoma de Santo Domingo (UASD), in progress</span></div></li>
+        </ul>
+        <h3>Courses</h3>
+        <ul class="timeline">
+          <li><span>2026 to present</span><div><strong>Machine Learning &amp; Data Science with Python</strong><span>Udemy, in progress</span></div></li>
+          <li><span>July 2026</span><div><strong>Database Administration</strong><span>INFOTEP, 100 hours, certificate of completion</span></div></li>
+          <li><span>2025 to 2026</span><div><strong>Data Scientist, intermediate level</strong><span>INDOTEL</span></div></li>
+          <li><span>2025</span><div><strong>Linux Shell Scripting</strong><span>Udemy</span></div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
 
+  <section id="contact">
+    <div class="wrap split">
+      <h2>Let's talk</h2>
+      <div>
+        <p>I'm open to roles and projects in backend development, databases and infrastructure.</p>
+        <p class="big"><a href="mailto:steven_nunez_dev@outlook.com">steven_nunez_dev@outlook.com</a></p>
+        <div class="links">
+          <a href="https://www.linkedin.com/in/steven-nu%C3%B1ez-217b43180/">LinkedIn</a>
+          <a href="https://github.com/steven030">GitHub</a>
+        </div>
+      </div>
+    </div>
+  </section>
 
-    <main>
+</main>
 
-        <!-- HERO -->
-        <section id="inicio">
+<footer><div class="wrap">© 2026 Steven Nuñez</div></footer>
 
-            <!-- PARTICLES -->
-            <div class="particles"></div>
+<script>
+{
+  // Desk lamp: switches the light in the scene
+  const lamp = document.getElementById("lamp"), scene = document.getElementById("scene");
+  lamp.addEventListener("click", () => {
+    const on = lamp.getAttribute("aria-pressed") !== "true";
+    lamp.setAttribute("aria-pressed", on);
+    scene.classList.toggle("off", !on);
+  });
 
-            <h2>Hello, I'm Steven Nuñez</h2>
+  // Code tabs on the monitor
+  const tabs = [...document.querySelectorAll("[role=tab]")];
+  const pick = tab => tabs.forEach(t => {
+    const on = t === tab;
+    t.setAttribute("aria-selected", on);
+    t.tabIndex = on ? 0 : -1;
+    document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+  });
+  tabs.forEach((t, i) => {
+    t.addEventListener("click", () => pick(t));
+    t.addEventListener("keydown", e => {
+      const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+      if (!step) return;
+      const next = tabs[(i + step + tabs.length) % tabs.length];
+      pick(next);
+      next.focus();
+    });
+  });
 
-            <p>
-                IT Professional specialized in Data Science,
-                infrastructure monitoring, technical support
-                and modern software solutions.
-            </p>
-
-        </section>
-
-
-        <!-- ABOUT -->
-        <section id="about">
-
-            <h2>About Me</h2>
-
-            <div class="card-content">
-                <p>
-                    I am an IT professional with experience in
-                    Data Center operations, infrastructure monitoring,
-                    troubleshooting and technical support.
-
-                    Passionate about technology, programming and
-                    continuous learning, currently expanding my
-                    knowledge in Data Science and Machine Learning.
-                </p>
-            </div>
-
-        </section>
-
-
-        <!-- PROJECTS -->
-        <section id="projects">
-
-            <h2>Projects</h2>
-
-            <div class="projects-container">
-
-                <div class="project-card">
-                    <h3>Data Analysis</h3>
-                    <p>Python-based data analysis and visualization projects focused on extracting insights from datasets.</p>
-                </div>
-
-                <div class="project-card">
-                    <h3>Linux Automation</h3>
-                    <p>Shell scripting solutions for automation, monitoring and server management.</p>
-                </div>
-
-                <div class="project-card">
-                    <h3>Web Development</h3>
-                    <p>Responsive portfolio and modern web application development.</p>
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- SKILLS -->
-        <section id="skills">
-
-            <h2>Skills</h2>
-
-            <div class="skills-grid">
-
-                <div class="skill-card">
-                    <i class="fa-brands fa-python"></i>
-                    <h3>Python</h3>
-                </div>
-
-                <div class="skill-card">
-                    <i class="fa-solid fa-database"></i>
-                    <h3>MySQL</h3>
-                </div>
-
-                <div class="skill-card">
-                    <i class="fa-brands fa-linux"></i>
-                    <h3>Linux</h3>
-                </div>
-
-                <div class="skill-card">
-                    <i class="fa-solid fa-terminal"></i>
-                    <h3>Shell Scripting</h3>
-                </div>
-
-                <div class="skill-card">
-                    <i class="fa-solid fa-chart-line"></i>
-                    <h3>Data Science</h3>
-                </div>
-
-                <div class="skill-card">
-                    <i class="fa-solid fa-brain"></i>
-                    <h3>Machine Learning</h3>
-                </div>
-
-                <div class="skill-card">
-                    <i class="fa-solid fa-screwdriver-wrench"></i>
-                    <h3>Troubleshooting</h3>
-                </div>
-
-                <div class="skill-card">
-                    <i class="fa-solid fa-server"></i>
-                    <h3>Infrastructure</h3>
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- CONTACT -->
-        <section id="contact">
-
-            <h2>Contact</h2>
-
-            <div class="contact-buttons">
-
-                <a href="https://github.com/steven030" target="_blank">
-                    <i class="fa-brands fa-github"></i>
-                    GitHub
-                </a>
-
-                <a href="https://www.linkedin.com/in/steven-nuñez-217b43180/" target="_blank">
-                    <i class="fa-brands fa-linkedin"></i>
-                    LinkedIn
-                </a>
-
-                <a href="mailto:steven_nunez_dev@outlook.com">
-                    <i class="fa-solid fa-envelope"></i>
-                    Correo
-                </a>
-
-            </div>
-
-        </section>
-
-    </main>
-
-
-    <footer>
-        <p>© 2026 Steven Nuñez Dev</p>
-    </footer>
-
-
-    <!-- PARTICLES SCRIPT -->
-    <script>
-        const container = document.querySelector(".particles");
-
-        function createParticle() {
-            const particle = document.createElement("span");
-
-            const size = Math.random() * 9 + 6;
-            particle.style.width = size + "px";
-            particle.style.height = size + "px";
-
-            particle.style.left = Math.random() * 100 + "%";
-            particle.style.animationDuration = (Math.random() * 8 + 5) + "s";
-            particle.style.opacity = Math.random();
-
-            container.appendChild(particle);
-
-            setTimeout(() => {
-                particle.remove();
-            }, 12000);
-        }
-
-        setInterval(createParticle, 200);
-    </script>
-
+  // VNC demo: a 16 by 10 screen where only touched tiles are resent
+  const screenEl = document.getElementById("screen"), sent = document.getElementById("sent");
+  const tiles = Array.from({ length: 160 }, (_, i) => {
+    const x = i % 16, y = Math.floor(i / 16), t = document.createElement("i");
+    if (x > 1 && x < 10 && y > 0 && y < 7) t.className = y === 1 ? "bar" : "win";
+    else if (x > 7 && x < 15 && y > 3 && y < 9) t.className = y === 4 ? "bar" : "win2";
+    else if (y === 9) t.className = "dock";
+    screenEl.append(t);
+    return t;
+  });
+  const live = new Map();
+  const count = () => { sent.textContent = `Sending ${live.size} of 160 tiles`; };
+  const touch = (x, y) => {
+    const r = screenEl.getBoundingClientRect();
+    const cx = Math.floor((x - r.left) / r.width * 16), cy = Math.floor((y - r.top) / r.height * 10);
+    if (cx < 0 || cx > 15 || cy < 0 || cy > 9) return;
+    const t = tiles[cy * 16 + cx];
+    clearTimeout(live.get(t));
+    t.classList.add("on");
+    live.set(t, setTimeout(() => { t.classList.remove("on"); live.delete(t); count(); }, 700));
+    count();
+  };
+  screenEl.addEventListener("pointermove", e => touch(e.clientX, e.clientY));
+  screenEl.addEventListener("pointerdown", e => touch(e.clientX, e.clientY));
+}
+</script>
 </body>
 </html>
